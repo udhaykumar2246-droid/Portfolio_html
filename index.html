@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    /* ==== BASIC STYLES ==== */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #59dce6;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #333;
+      color: #7ae8f1;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: rgb(108, 235, 237);
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #eebc6f;
+    }
+
+    /* ==== HAMBURGER MENU ==== */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: rgb(56, 205, 239);
+      margin: 4px;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    .nav-links {
+      display: flex;
+      gap: 15px;
+    }
+    .nav-links.active {
+      display: block;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: #cff879;
+      text-align: center;
+      padding: 15px 0;
+    }
+    .nav-links.active a {
+      display: block;
+      margin: 10px 0;
+    }
+
+    /* ==== SECTIONS ==== */
+    section {
+      padding: 80px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      border-bottom: 2px solid #73eb89;
+      padding-bottom: 10px;
+      color: #444;
+    }
+    .project {
+      background: #f5f3f4;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .project:hover {
+      transform: scale(1.03);
+    }
+
+    /* ==== FOOTER ==== */
+    footer {
+      background: #7cdbe4;
+      color: #222;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    /* ==== RESPONSIVE ==== */
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==== HEADER / NAVBAR ==== -->
+  <header>
+    <h1>My Portfolio</h1>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav class="nav-links" id="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ==== ABOUT SECTION ==== -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I’m <strong>udhaykumar</strong>, a passionate <em>Full Stack Developer</em>. 
+       I'm an enthusiastic and dedicated learner with a passion for technology and innovation. Skilled in Full Stack Development and actively interested in service-oriented activities, I demonstrate both technical expertise and a commitment to community engagement.</p>
+  </section>
+
+  <!-- ==== PROJECTS SECTION ==== -->
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="project">
+      <h3>Crop Water Stress Detection</h3>
+      <p>This project explores thermal imaging technology to detect crop water stress for optimized irrigation and sustainable farming.
+      It uses canopy temperature, thermal indices, and gradients to enable real-time stress detection.
+      High-resolution thermal sensors collect data from different crops in controlled environments.
+      CNN ResNet50 is applied for feature detection, while Random Forest classifies stress levels.
+      The study emphasizes integrating machine learning and remote sensing in modern agriculture for better resource management.</p>
+    </div>
+    <div class="project">
+      <h3>Advanced Phishing Detection</h3>
+      <p>Proposed an ensemble-based phishing detection system using only lexical and statistical URL features
+      and applied feature ranking and dimensionality reduction to enhance model performance.
+      Achieved 98.6% accuracy using a stacked ensemble, suitable for real-time cybersecurity applications.</p>
+    </div>
+  </section>
+
+  <!-- ==== SKILLS SECTION ==== -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <ul>
+      <li>HTML, CSS, JavaScript</li>
+      <li>React</li>
+      <li>Java</li>
+      <li>UI/UX Design</li>
+    </ul>
+  </section>
+
+  <!-- ==== CONTACT SECTION ==== -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:udhaykumar2246@gmail.com">udhaykumar2246@gmail.com</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/udhaykumar2246" target="_blank">linkedin.com/in/udhaykumar2246</a></p>
+    <p>GitHub: <a href="https://github.com/udhaykumar2246" target="_blank">github.com/udhay</a></p>
+  </section>
+
+  <!-- ==== FOOTER ==== -->
+  <footer>
+    <p>© 2025 udhaykumar | All Rights Reserved</p>
+  </footer>
+
+  <!-- ==== SCRIPT FOR MENU ==== -->
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+
+</body>
+</html>
